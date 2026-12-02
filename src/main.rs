@@ -21,7 +21,8 @@ fn main() {
                     day1::solve2(&data);
                 }
                 "day2" => {
-                    todo!()
+                    day2::solve1(&data);
+                    day2::solve2(&data);
                 }
                 "day3" => {
                     todo!()
