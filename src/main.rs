@@ -29,10 +29,24 @@ fn main() {
                     day3::solve2(&data);
                 }
                 "day4" => {
-                    todo!()
+                    day4::solve1(&data);
+                    day4::solve2(&data);
                 }
                 "day5" => {
-                    todo!()
+                    use day5::Microwave;
+                    let buttons = vec![
+                        Microwave::append::<4>,
+                        Microwave::replace::<0, 2>,
+                        Microwave::bksp,
+                        Microwave::octal,
+                        Microwave::replace::<1, 9>,
+                        Microwave::divide::<2>,
+                        Microwave::multiply::<8>,
+                        Microwave::multiply::<5>,
+                        Microwave::append::<9>,
+                    ];
+                    day5::solve1(&buttons);
+                    day5::solve2(&buttons);
                 }
                 "day6" => {
                     todo!()
