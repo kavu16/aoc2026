@@ -1,7 +1,5 @@
 use std::collections::{HashSet, VecDeque};
 
-use itertools::{Itertools, repeat_n};
-
 pub struct Microwave {
     display: u32,
 }
@@ -64,22 +62,22 @@ impl Microwave {
 
 pub fn solve1(buttons: &Vec<fn(&mut Microwave)>) -> u32 {
     let mut my_microwave = Microwave::new();
+    let mut results = HashSet::from([0]);
+    let mut queue = VecDeque::from([(0, 0)]);
 
-    let button_iter = buttons.iter();
-    let res = repeat_n(button_iter, 3)
-        .multi_cartesian_product()
-        .fold(HashSet::new(), |mut nums, press| {
-            my_microwave.clear();
-            press[0](&mut my_microwave);
-            nums.insert(my_microwave.enter());
-            press[1](&mut my_microwave);
-            nums.insert(my_microwave.enter());
-            press[2](&mut my_microwave);
-            nums.insert(my_microwave.enter());
-            nums
-        })
-        .into_iter()
-        .sum();
+    while let Some((display, presses)) = queue.pop_front() {
+        if presses == 3 {
+            continue;
+        }
+        for button in buttons {
+            my_microwave.set(display);
+            button(&mut my_microwave);
+            if results.insert(my_microwave.enter()) {
+                queue.push_back((my_microwave.enter(), presses + 1));
+            }
+        }
+    }
+    let res = results.into_iter().sum();
 
     println!("Day 5 Part 1: {res}");
     res
